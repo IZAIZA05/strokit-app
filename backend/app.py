@@ -27,7 +27,7 @@ CORS(app, origins=[
 def get_db_connection():
     """Membuat koneksi ke database PostgreSQL (NeonDB)"""
     try:
-        # Ambil dari environment variable (Railway/Koyeb)
+        # Ambil dari environment variable (Render)
         database_url = os.environ.get('DATABASE_URL')
         
         if database_url:
@@ -81,6 +81,11 @@ def load_model():
     print(f"   Threshold: {threshold}")
     
     return True
+
+# ============================================
+# LOAD MODEL SAAT SERVER START (WAJIB UNTUK RENDER)
+# ============================================
+load_model()
 
 # ============================================
 # ENDPOINT PREDIKSI
@@ -228,11 +233,9 @@ def export_pdf():
     return jsonify({'success': True, 'message': 'PDF export will be available soon'})
 
 # ============================================
-# RUN SERVER
+# RUN SERVER (Hanya untuk local development)
 # ============================================
-
 if __name__ == '__main__':
-    load_model()
     port = int(os.environ.get('PORT', 5000))
     print(f"\n🚀 Starting Flask server...")
     print(f"   Server running at: http://localhost:{port}")
